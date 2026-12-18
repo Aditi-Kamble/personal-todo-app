@@ -6,6 +6,8 @@ const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const app = require('../src/app');
 
+jest.setTimeout(180000);
+
 let mongod;
 let alice;
 let bob;

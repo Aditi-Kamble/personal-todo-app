@@ -4,8 +4,10 @@ A secure, multi-user task manager built with **React**, **Node.js/Express** and 
 
 Built for the GetFly Technologies Full Stack Developer Internship assignment (December 2026).
 
-**Live demo:** <add your Vercel link here after deploying>
-**API:** <add your Render link here after deploying>/api/health
+**Live demo:** https://personal-todo-app-self.vercel.app
+**API health check:** https://tasklane-api-r1zr.onrender.com/api/health
+
+> The backend runs on a free tier, so the first request after a period of inactivity can take up to a minute while it wakes up.
 
 ---
 
@@ -212,7 +214,7 @@ The tests start an in-memory MongoDB (the first run downloads a MongoDB binary, 
 
 ## Deployment
 
-The app is designed to deploy as three free services:
+This project is deployed on three free services:
 
 | Part | Service | Notes |
 | --- | --- | --- |

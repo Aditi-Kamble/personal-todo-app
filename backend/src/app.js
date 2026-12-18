@@ -7,7 +7,18 @@ const requireAuth = require('./middleware/auth');
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+// Allow the configured frontend URL, plus any localhost port while developing
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      const allowed = process.env.CLIENT_URL;
+      if (!origin || origin === allowed || /^http:\/\/localhost:\d+$/.test(origin)) {
+        return cb(null, true);
+      }
+      cb(new Error('Not allowed by CORS'));
+    },
+  })
+);
 app.use(express.json({ limit: '50kb' }));
 
 // Slow down password-guessing on register/login
